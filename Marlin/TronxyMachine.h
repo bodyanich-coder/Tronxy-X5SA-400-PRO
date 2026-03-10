@@ -33,8 +33,8 @@
 #define UI_MARLIN_DEFAULT  0
 #define UI_SIM480X320      2
 
-#define TRONXY_PROJ        PROJ_X5SA400_2E
-#define TRONXY_UI          UI_SIM480X320
+#define TRONXY_PROJ        PROJ_X5SA400_PRO
+#define TRONXY_UI          UI_MARLIN_DEFAULT //UI_SIM480X320
 
 #if TRONXY_UI > 0
 #define HAS_TRONXY_UI      1
@@ -224,8 +224,13 @@
 
 #elif TRONXY_PROJ == PROJ_X5SA400_PRO
 
+<<<<<<< HEAD
 #define TRONXY_MACHINE_NAME       "X5SA400"
 // #define TRONXY_MACHINE_NAME       "X5SA400-PRO"
+=======
+//#define TRONXY_MACHINE_NAME       "X5SA400"
+#define TRONXY_MACHINE_NAME       "X5SA400-PRO"
+>>>>>>> 1000b5b (My changes)
 #define TRONXY_BACKUP_POWER       0 //UPS功能,注意需要某些特定脚作断电检测,配置相应的中断函数
 #define TRONXY_SCREEN_SHUTDOWN    1 //熄屏功能
 #define TRONXY_HOME_XY_ONLY       0 //手动调试界面复位是否只有XY复位,如果是,则Z复位按钮激活,否则失效

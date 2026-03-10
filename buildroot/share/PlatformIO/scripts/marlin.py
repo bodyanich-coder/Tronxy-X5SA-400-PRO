@@ -15,8 +15,15 @@ def copytree(src, dst, symlinks=False, ignore=None):
 		else:
 			shutil.copy2(item, dst / item.name)
 
+# def replace_define(field, value): for OLD platformIO
+# 	for define in env['CPPDEFINES']:
+# 		if define[0] == field:
+# 			env['CPPDEFINES'].remove(define)
+# 	env['CPPDEFINES'].append((field, value))
+
 def replace_define(field, value):
-	for define in env['CPPDEFINES']:
+	envdefs = env['CPPDEFINES'].copy()
+	for define in envdefs:
 		if define[0] == field:
 			env['CPPDEFINES'].remove(define)
 	env['CPPDEFINES'].append((field, value))

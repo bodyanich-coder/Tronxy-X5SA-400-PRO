@@ -88,17 +88,18 @@
 //#define CUSTOM_STATUS_SCREEN_IMAGE
 
 // @section machine
-
+#define MOTHERBOARD BOARD_TRONXY_F446
 // Choose the name from boards.h that matches your setup
-#ifndef MOTHERBOARD
-  #if defined(STM32F1xx)
-  #define MOTHERBOARD BOARD_TRONXY_STM32F103
-  #elif defined(STM32F4xx)
-  #define MOTHERBOARD BOARD_TRONXY_F446
-  #else
-  #define MOTHERBOARD BOARD_RAMPS_14_EFB
-  #endif
-#endif
+// #ifndef MOTHERBOARD
+//   #if defined(STM32F1xx)
+//   #define MOTHERBOARD BOARD_TRONXY_STM32F103
+//   #elif defined(STM32F4xx)
+//   #define MOTHERBOARD BOARD_TRONXY_F446
+//   #else
+//   #define MOTHERBOARD BOARD_RAMPS_14_EFB
+//   #endif
+// #endif
+
 
 /**
  * Select the serial port on the board to use for communication with the host.
@@ -728,9 +729,9 @@
     #define DEFAULT_Ki_LIST {   1.65,   1.65 } //1.08
     #define DEFAULT_Kd_LIST { 108.83, 108.83 } //114.00
   #else
-    #define DEFAULT_Kp  22.54
-    #define DEFAULT_Ki   1.65
-    #define DEFAULT_Kd  108.83
+    #define DEFAULT_Kp  17.6//22.54 - stock
+    #define DEFAULT_Ki  1.08//1.65  - stock
+    #define DEFAULT_Kd  71.8//108.83- stock
   #endif
 #endif
 
@@ -871,8 +872,8 @@
   #define PID_FUNCTIONAL_RANGE 10 // If the temperature difference between the target temperature and the actual temperature
                                   // is more than PID_FUNCTIONAL_RANGE then the PID will be shut off and the heater will be set to min/max.
 
-  //#define PID_EDIT_MENU         // Add PID editing to the "Advanced Settings" menu. (~700 bytes of flash)
-  //#define PID_AUTOTUNE_MENU     // Add PID auto-tuning to the "Advanced Settings" menu. (~250 bytes of flash)
+  #define PID_EDIT_MENU         // Add PID editing to the "Advanced Settings" menu. (~700 bytes of flash)
+  #define PID_AUTOTUNE_MENU     // Add PID auto-tuning to the "Advanced Settings" menu. (~250 bytes of flash)
 #endif
 
 // @section safety
@@ -1299,7 +1300,7 @@
 #elif TRONXY_PROJ== PROJ_K1M
   #define DEFAULT_AXIS_STEPS_PER_UNIT   { 106.85, 53.33, 266.67, 362.0 }
 #else
-  #define DEFAULT_AXIS_STEPS_PER_UNIT   { 160.0, 160.0, 800.0, 766.22 } //xy 32细分 20齿周长为20*2=40mm 740->764 T挤出机8.37758mm/周(进料齿轮d=8mm,电机齿22,挤出机带动齿66,32细分)
+  #define DEFAULT_AXIS_STEPS_PER_UNIT   { 160.0, 160.0, 800.0, 794.6/*760.2 - stock*/ } //xy 32细分 20齿周长为20*2=40mm 740->764 T挤出机8.37758mm/周(进料齿轮d=8mm,电机齿22,挤出机带动齿66,32细分)
 #endif
 
 /**
@@ -1671,7 +1672,7 @@
 || TRONXY_PROJ == PROJ_X5SA_PRO_3E \
 || TRONXY_PROJ == PROJ_X5SA_g \
 || TRONXY_PROJ == PROJ_X5SA_MINI
-#define NOZZLE_TO_PROBE_OFFSET { -38.5, -10, 0 }
+#define NOZZLE_TO_PROBE_OFFSET { -40/*-38.5 - stock*/,-7/*-10 - stock*/, -2.05 }
 #elif TRONXY_PROJ == PROJ_VEHO600 \
 || TRONXY_PROJ == PROJ_X5SA600 \
 || TRONXY_PROJ == PROJ_VEHO500 \
@@ -1743,7 +1744,7 @@
 || TRONXY_PROJ == PROJ_VEHO800_2E
 #define Z_PROBE_FEEDRATE_SLOW (Z_PROBE_FEEDRATE_FAST / 10)
 #else
-#define Z_PROBE_FEEDRATE_SLOW (Z_PROBE_FEEDRATE_FAST / 2)
+#define Z_PROBE_FEEDRATE_SLOW (Z_PROBE_FEEDRATE_FAST / 8)
 #endif
 
 /**
@@ -1791,8 +1792,8 @@
  * A total of 2 does fast/slow probes with a weighted average.
  * A total of 3 or more adds more slow probes, taking the average.
  */
-//#define MULTIPLE_PROBING 2
-//#define EXTRA_PROBING    1
+#define MULTIPLE_PROBING 3
+#define EXTRA_PROBING    1
 
 /**
  * Z probes require clearance when deploying, stowing, and moving between
@@ -1820,7 +1821,7 @@
 #define Z_PROBE_OFFSET_RANGE_MAX 20
 
 // Enable the M48 repeatability test to test probe accuracy
-//#define Z_MIN_PROBE_REPEATABILITY_TEST
+#define Z_MIN_PROBE_REPEATABILITY_TEST
 
 // Before deploy/stow pause for user confirmation
 //#define PAUSE_BEFORE_DEPLOY_STOW
@@ -1846,10 +1847,10 @@
 //#define DELAY_BEFORE_PROBING 200  // (ms) To prevent vibrations from triggering piezo sensors
 
 // Require minimum nozzle and/or bed temperature for probing
-//#define PREHEAT_BEFORE_PROBING
+#define PREHEAT_BEFORE_PROBING
 #if ENABLED(PREHEAT_BEFORE_PROBING)
   #define PROBING_NOZZLE_TEMP 120   // (°C) Only applies to E0 at this time
-  #define PROBING_BED_TEMP     50
+  #define PROBING_BED_TEMP     60
 #endif
 
 // For Inverting Stepper Enable Pins (Active Low) use 0, Non Inverting (Active High) use 1
@@ -2106,7 +2107,7 @@
 || TRONXY_PROJ == PROJ_X5SA400_2E \
 || TRONXY_PROJ == PROJ_XY3_PROPB \
 || TRONXY_PROJ == PROJ_X5SA_PRO_3E
-  #define Z_MAX_POS 400
+  #define Z_MAX_POS 380
 #elif TRONXY_PROJ== PROJ_K1M
   #define Z_MAX_POS 1200
 #elif TRONXY_PROJ == PROJ_X5SA_MINI
@@ -2312,7 +2313,7 @@
 #if ENABLED(FIX_MOUNTED_PROBE)
 #define AUTO_BED_LEVELING_BILINEAR
 #endif
-// #define AUTO_BED_LEVELING_UBL
+//#define AUTO_BED_LEVELING_UBL
 //#define MESH_BED_LEVELING
 
 /**
@@ -2321,9 +2322,9 @@
  * leveling immediately after G28.
  */
 #if ENABLED(FIX_MOUNTED_PROBE)
-#define RESTORE_LEVELING_AFTER_G28
+//#define RESTORE_LEVELING_AFTER_G28
 #endif
-//#define ENABLE_LEVELING_AFTER_G28
+#define ENABLE_LEVELING_AFTER_G28
 
 /**
  * Auto-leveling needs preheating
@@ -2444,7 +2445,7 @@
   //#define UBL_Z_RAISE_WHEN_OFF_MESH 2.5 // When the nozzle is off the mesh, this value is used
                                           // as the Z-Height correction value.
 
-  //#define UBL_MESH_WIZARD         // Run several commands in a row to get a complete mesh
+  #define UBL_MESH_WIZARD         // Run several commands in a row to get a complete mesh
 
 #elif ENABLED(MESH_BED_LEVELING)
 
@@ -2464,16 +2465,15 @@
  * Add a bed leveling sub-menu for ABL or MBL.
  * Include a guided procedure if manual probing is enabled.
  */
-//#define LCD_BED_LEVELING
-
+#define LCD_BED_LEVELING
 #if ENABLED(LCD_BED_LEVELING)
   #define MESH_EDIT_Z_STEP  0.025 // (mm) Step size while manually probing Z axis.
   #define LCD_PROBE_Z_RANGE 4     // (mm) Z Range centered on Z_MIN_POS for LCD Z adjustment
-  //#define MESH_EDIT_MENU        // Add a menu to edit mesh points
+  #define MESH_EDIT_MENU        // Add a menu to edit mesh points
 #endif
 
 // Add a menu item to move between bed corners for manual bed adjustment
-//#define LCD_BED_TRAMMING
+#define LCD_BED_TRAMMING
 
 #if ENABLED(LCD_BED_TRAMMING)
   #define BED_TRAMMING_INSET_LFRB { 30, 30, 30, 30 } // (mm) Left, Front, Right, Back insets
@@ -2559,7 +2559,7 @@
 || TRONXY_PROJ == PROJ_VEHO800_2E
 #define HOMING_FEEDRATE_MM_M { (80 * 60), (80 * 60), (30 * 60) }
 #else
-#define HOMING_FEEDRATE_MM_M { (60*60), (60*60), (12*60) }
+#define HOMING_FEEDRATE_MM_M { (60*60), (60*60), (1*60) }//12*60 for Z
 #endif
 
 // Validate that endstops are triggered on homing moves
@@ -2682,14 +2682,14 @@
 #define PREHEAT_1_FAN_SPEED     0
 #else
 #define PREHEAT_1_LABEL       "PLA"
-#define PREHEAT_1_TEMP_HOTEND 180
-#define PREHEAT_1_TEMP_BED     70
+#define PREHEAT_1_TEMP_HOTEND 200
+#define PREHEAT_1_TEMP_BED     60
 #define PREHEAT_1_TEMP_CHAMBER 35
 #define PREHEAT_1_FAN_SPEED     0 // Value from 0 to 255
 
 #define PREHEAT_2_LABEL       "ABS"
 #define PREHEAT_2_TEMP_HOTEND 240
-#define PREHEAT_2_TEMP_BED    110
+#define PREHEAT_2_TEMP_BED    100
 #define PREHEAT_2_TEMP_CHAMBER 35
 #define PREHEAT_2_FAN_SPEED     0 // Value from 0 to 255
 #endif
@@ -2914,7 +2914,7 @@
  *
  * :['JAPANESE', 'WESTERN', 'CYRILLIC']
  */
-#define DISPLAY_CHARSET_HD44780 JAPANESE
+#define DISPLAY_CHARSET_HD44780 CYRILLIC
 
 /**
  * Info Screen Style (0:Classic, 1:Průša)
